@@ -10,7 +10,6 @@ module SumUp
           attr_reader card_type: (String)?
           attr_reader description: (String)?
           attr_reader installments: ((Integer | nil))?
-          attr_reader payment_type: (String)?
           attr_reader return_url: (String)?
           attr_reader tip_rates: (Array[Numeric])?
           attr_reader tip_timeout: (Integer)?
@@ -33,10 +32,6 @@ module SumUp
           module CardType
             CREDIT: String
             DEBIT: String
-          end
-          module PaymentType
-            CARD: String
-            PIX: String
           end
         end
         class CreateResponse < ::SumUp::Model
@@ -69,7 +64,6 @@ module SumUp
             end
             module PaymentType
               CARD: String
-              PIX: String
             end
             module Status
               PENDING: String
