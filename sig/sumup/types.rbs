@@ -39,6 +39,7 @@ module SumUp
       attr_reader citizenship: (String)?
       attr_reader nationality: ((String | nil))?
       attr_reader country_of_residence: ((String | nil))?
+      attr_reader attributes: (Hash[String, String])?
       attr_reader version: (String)?
       attr_reader change_status: (String)?
     end
@@ -503,9 +504,13 @@ module SumUp
     end
     class MerchantsAddress < Model
       attr_reader street_address: (Array[String])?
+      attr_reader street_name: (String)?
+      attr_reader building_number: (String)?
+      attr_reader additional_address_lines: (Array[String])?
       attr_reader post_code: (String)?
       attr_reader country: String
       attr_reader city: (String)?
+      attr_reader locality: (String)?
       attr_reader province: (String)?
       attr_reader region: (String)?
       attr_reader county: (String)?
@@ -577,6 +582,7 @@ module SumUp
       attr_reader citizenship: (String)?
       attr_reader nationality: ((String | nil))?
       attr_reader country_of_residence: ((String | nil))?
+      attr_reader attributes: (Hash[String, String])?
       attr_reader version: (String)?
       attr_reader change_status: (String)?
     end
