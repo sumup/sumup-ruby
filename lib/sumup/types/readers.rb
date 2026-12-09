@@ -37,13 +37,6 @@ module SumUp
           # Otherwise, the checkout will be rejected.
           field :installments, [:union, [:integer, :nil]], wire: "installments", required: false
           ##
-          # :attr_reader: payment_type
-          # The payment method type for the transaction. Defaults to `card`.
-          #
-          # Use `pix` to initiate a Pix QR-code payment flow on the device.
-          # Pix is only supported for Brazilian merchants; other merchants will receive a 422 error.
-          field :payment_type, :string, wire: "payment_type", required: false
-          ##
           # :attr_reader: return_url
           # Webhook URL to which the payment result will be sent.
           # It must be a HTTPS url.
@@ -131,12 +124,6 @@ module SumUp
           module CardType
             CREDIT = "credit"
             DEBIT = "debit"
-          end
-
-          # Known values; the API may return additional values.
-          module PaymentType
-            CARD = "card"
-            PIX = "pix"
           end
         end
 
@@ -242,7 +229,6 @@ module SumUp
             # Known values; the API may return additional values.
             module PaymentType
               CARD = "card"
-              PIX = "pix"
             end
 
             # Known values; the API may return additional values.

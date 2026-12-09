@@ -49,17 +49,17 @@ module SumUp
       #
       #
       # **Note**: If the target device is a Solo, it must be in version 3.3.28.0 or higher.
-      # @return [untyped]
-      def terminate(merchant_code:, reader_id:, body: UNSET, options: nil)
+      # @return [nil]
+      def terminate(merchant_code:, reader_id:, options: nil)
         @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/terminate",
-          query: {}, body: body, options: options,
-          response_type: {202 => :any}, with_response: false)
+          query: {}, options: options,
+          response_type: {202 => :nil}, with_response: false)
       end
 
-      def terminate_with_response(merchant_code:, reader_id:, body: UNSET, options: nil)
+      def terminate_with_response(merchant_code:, reader_id:, options: nil)
         @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/terminate",
-          query: {}, body: body, options: options,
-          response_type: {202 => :any}, with_response: true)
+          query: {}, options: options,
+          response_type: {202 => :nil}, with_response: true)
       end
 
       # Get a Checkout for a Reader.
