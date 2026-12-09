@@ -82,7 +82,7 @@ module SumUp
       field :user_id, :string, wire: "user_id", required: false
       ##
       # :attr_reader: birthdate
-      # The date of birth of the individual, represented as an ISO 8601:2004 [ISO8601‑2004] YYYY-MM-DD format.
+      # The date of birth of the individual as an ISO 8601 calendar date. Reduced precision is accepted: YYYY-MM-DD, YYYY-MM, or YYYY.
       field :birthdate, :string, wire: "birthdate", required: false
       ##
       # :attr_reader: given_name
@@ -121,6 +121,9 @@ module SumUp
       # :attr_reader: country_of_residence
       # An [ISO3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code representing the country where the Person resides.
       field :country_of_residence, [:union, [:string, :nil]], wire: "country_of_residence", required: false
+      ##
+      # :attr_reader: attributes
+      field :attributes, [:map, :string], wire: "attributes", required: false
       ##
       # :attr_reader: version
       # The version of the resource. The version reflects a specific change submitted to the API via one of the `PATCH` endpoints.
@@ -776,6 +779,18 @@ module SumUp
       ##
       # :attr_reader: errors
       field :errors, [:map, :any], wire: "errors", required: true
+    end
+
+    # Describes how a saved card is charged. Use it together with `token` and `customer_id`. If omitted, the payment is processed as merchant-initiated with `unscheduled` usage.
+    class CredentialsOnFile < Model
+      ##
+      # :attr_reader: initiator
+      # Who initiates the payment. Use `customer` when the customer is present and starts the payment, for example by paying with a saved card at checkout. The payment then goes through 3D Secure and can return a `next_step` challenge. Use `merchant` when you charge the saved card without the customer taking part, for example for a subscription.
+      field :initiator, :string, wire: "initiator", required: true
+      ##
+      # :attr_reader: usage
+      # Type of the stored-card payment. Use `recurring` for payments in a series on a fixed schedule, and `unscheduled` for payments at irregular times. Defaults to `unscheduled`.
+      field :usage, :string, wire: "usage", required: false
     end
 
     # Saved payer details identified by the `customer_id` supplied by your integration. A customer can have saved payment instruments for subsequent payments.
@@ -1658,10 +1673,24 @@ module SumUp
 
     # An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, `city` is `post_town`. In the United States, the top-level administrative unit used in addresses is `state`, whereas in Chile it's `region`.
     # Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored.
+    # The street can be given either as free-form `street_address` lines or as structured `street_name`, `building_number` and `additional_address_lines`. If both are given, they must agree. At most two street lines are supported in total. Addresses written with structured street fields are returned with both the structured fields and the composed `street_address`. Addresses written with only `street_address` are returned without structured fields.
+    # Locations don't support the structured street fields yet and reject them.
     class MerchantsAddress < Model
       ##
       # :attr_reader: street_address
       field :street_address, [:array, :string], wire: "street_address", required: false
+      ##
+      # :attr_reader: street_name
+      # The name of the street, without the building number. Required when `building_number` or `additional_address_lines` is set. Together with the building number and separator, the composed street line must fit the 100 character database column.
+      field :street_name, :string, wire: "street_name", required: false
+      ##
+      # :attr_reader: building_number
+      # The building number of the address. It is not necessarily numeric, for example `12a` or `12-14`. Use `S/N` for addresses without a number. Requires `street_name`.
+      field :building_number, :string, wire: "building_number", required: false
+      ##
+      # :attr_reader: additional_address_lines
+      # Further street lines after the street name and building number, for example an apartment. At most one line is supported.
+      field :additional_address_lines, [:array, :string], wire: "additional_address_lines", required: false
       ##
       # :attr_reader: post_code
       # The postal code (aka. zip code) of the address.
@@ -1674,6 +1703,10 @@ module SumUp
       # :attr_reader: city
       # The city of the address.
       field :city, :string, wire: "city", required: false
+      ##
+      # :attr_reader: locality
+      # A locality represents a suburb or locality as used in postal addresses in Australia.
+      field :locality, :string, wire: "locality", required: false
       ##
       # :attr_reader: province
       # The province where the address is located. This may not be relevant in some countries.
@@ -1884,7 +1917,7 @@ module SumUp
       field :user_id, :string, wire: "user_id", required: false
       ##
       # :attr_reader: birthdate
-      # The date of birth of the individual, represented as an ISO 8601:2004 [ISO8601‑2004] YYYY-MM-DD format.
+      # The date of birth of the individual as an ISO 8601 calendar date. Reduced precision is accepted: YYYY-MM-DD, YYYY-MM, or YYYY.
       field :birthdate, :string, wire: "birthdate", required: false
       ##
       # :attr_reader: given_name
@@ -1923,6 +1956,9 @@ module SumUp
       # :attr_reader: country_of_residence
       # An [ISO3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code representing the country where the Person resides.
       field :country_of_residence, [:union, [:string, :nil]], wire: "country_of_residence", required: false
+      ##
+      # :attr_reader: attributes
+      field :attributes, [:map, :string], wire: "attributes", required: false
       ##
       # :attr_reader: version
       # The version of the resource. The version reflects a specific change submitted to the API via one of the `PATCH` endpoints.
@@ -2116,6 +2152,9 @@ module SumUp
       # :attr_reader: customer_id
       # Customer identifier associated with the saved payment instrument. Required when `token` is provided.
       field :customer_id, :string, wire: "customer_id", required: false
+      ##
+      # :attr_reader: credentials_on_file
+      field :credentials_on_file, [:model, "CredentialsOnFile"], wire: "credentials_on_file", required: false
       ##
       # :attr_reader: personal_details
       field :personal_details, [:model, "PersonalDetails"], wire: "personal_details", required: false
@@ -3966,6 +4005,18 @@ module SumUp
     # Known values; the API may return additional values.
     module CreateMerchantTokenRequestActionsItem
       CHECKOUT = "checkout"
+    end
+
+    # Known values; the API may return additional values.
+    module CredentialsOnFileInitiator
+      CUSTOMER = "customer"
+      MERCHANT = "merchant"
+    end
+
+    # Known values; the API may return additional values.
+    module CredentialsOnFileUsage
+      RECURRING = "recurring"
+      UNSCHEDULED = "unscheduled"
     end
 
     # Known values; the API may return additional values.
