@@ -25,7 +25,7 @@ jobs:
           ref: refs/tags/${{ github.event.release.tag_name }}
           persist-credentials: false
 
-      - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1
+      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1
         with:
           ruby-version: "4.0"
           bundler-cache: true
@@ -35,10 +35,10 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: ruby -Ilib -rsumup/version -e 'abort "Tag does not match gem version" unless ENV.fetch("RELEASE_TAG") == "v#{SumUp::VERSION}"'
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: codegen/go.mod
           cache: false
       - run: bundle exec rake check
 
-      - uses: rubygems/release-gem@5c53f5308233b7c0f47411f0471b3faae6fa57b2 # v1
+      - uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1
