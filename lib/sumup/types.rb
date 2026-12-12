@@ -4,6 +4,96 @@
 
 module SumUp
   module Types
+    # An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, `city` is `post_town`. In the United States, the top-level administrative unit used in addresses is `state`, whereas in Chile it's `region`.
+    # Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored.
+    # The street can be given either as free-form `street_address` lines or as structured `street_name`, `building_number` and `additional_address_lines`. If both are given, they must agree. At most two street lines are supported in total. Addresses written with structured street fields are returned with both the structured fields and the composed `street_address`. Addresses written with only `street_address` are returned without structured fields.
+    # Locations don't support the structured street fields yet and reject them.
+    class Address < Model
+      ##
+      # :attr_reader: street_address
+      field :street_address, [:array, :string], wire: "street_address", required: false
+      ##
+      # :attr_reader: street_name
+      # The name of the street, without the building number. Required when `building_number` or `additional_address_lines` is set. Together with the building number and separator, the composed street line must fit the 100 character database column.
+      field :street_name, :string, wire: "street_name", required: false
+      ##
+      # :attr_reader: building_number
+      # The building number of the address. It is not necessarily numeric, for example `12a` or `12-14`. Use `S/N` for addresses without a number. Requires `street_name`.
+      field :building_number, :string, wire: "building_number", required: false
+      ##
+      # :attr_reader: additional_address_lines
+      # Further street lines after the street name and building number, for example an apartment. At most one line is supported.
+      field :additional_address_lines, [:array, :string], wire: "additional_address_lines", required: false
+      ##
+      # :attr_reader: post_code
+      # The postal code (aka. zip code) of the address.
+      field :post_code, :string, wire: "post_code", required: false
+      ##
+      # :attr_reader: country
+      # The ISO3166-1 Alpha-2 code of the address country.
+      field :country, :string, wire: "country", required: true
+      ##
+      # :attr_reader: city
+      # The city of the address.
+      field :city, :string, wire: "city", required: false
+      ##
+      # :attr_reader: locality
+      # A locality represents a suburb or locality as used in postal addresses in Australia.
+      field :locality, :string, wire: "locality", required: false
+      ##
+      # :attr_reader: province
+      # The province where the address is located. This may not be relevant in some countries.
+      field :province, :string, wire: "province", required: false
+      ##
+      # :attr_reader: region
+      # The region where the address is located. This may not be relevant in some countries.
+      field :region, :string, wire: "region", required: false
+      ##
+      # :attr_reader: county
+      # A county is a geographic region of a country used for administrative or other purposes in some nations. Used in countries such as Ireland, Romania, etc.
+      field :county, :string, wire: "county", required: false
+      ##
+      # :attr_reader: autonomous_community
+      # In Spain, an autonomous community is the first sub-national level of political and administrative division.
+      field :autonomous_community, :string, wire: "autonomous_community", required: false
+      ##
+      # :attr_reader: post_town
+      # A post town is a required part of all postal addresses in the United Kingdom and Ireland, and a basic unit of the postal delivery system.
+      field :post_town, :string, wire: "post_town", required: false
+      ##
+      # :attr_reader: state
+      # Most often, a country has a single state, with various administrative divisions. The term "state" is sometimes used to refer to the federated polities that make up the federation. Used in countries such as the United States and Brazil.
+      field :state, :string, wire: "state", required: false
+      ##
+      # :attr_reader: neighborhood
+      # Locality level of the address. Used in countries such as Brazil or Chile.
+      field :neighborhood, :string, wire: "neighborhood", required: false
+      ##
+      # :attr_reader: commune
+      # In many countries, terms cognate with "commune" are used, referring to the community living in the area and the common interest. Used in countries such as Chile.
+      field :commune, :string, wire: "commune", required: false
+      ##
+      # :attr_reader: department
+      # A department (French: département, Spanish: departamento) is an administrative or political division in several countries. Used in countries such as Colombia.
+      field :department, :string, wire: "department", required: false
+      ##
+      # :attr_reader: municipality
+      # A municipality is usually a single administrative division having corporate status and powers of self-government or jurisdiction as granted by national and regional laws to which it is subordinate. Used in countries such as Colombia.
+      field :municipality, :string, wire: "municipality", required: false
+      ##
+      # :attr_reader: district
+      # A district is a type of administrative division that in some countries is managed by the local government. Used in countries such as Portugal.
+      field :district, :string, wire: "district", required: false
+      ##
+      # :attr_reader: zip_code
+      # A US system of postal codes used by the United States Postal Service (USPS).
+      field :zip_code, :string, wire: "zip_code", required: false
+      ##
+      # :attr_reader: eircode
+      # A postal address in Ireland.
+      field :eircode, :string, wire: "eircode", required: false
+    end
+
     # Profile's personal address information.
     class AddressLegacy < Model
       ##
@@ -105,10 +195,10 @@ module SumUp
       field :ownership, [:model, "Ownership"], wire: "ownership", required: false
       ##
       # :attr_reader: address
-      field :address, [:model, "MerchantsAddress"], wire: "address", required: false
+      field :address, [:model, "Address"], wire: "address", required: false
       ##
       # :attr_reader: identifiers
-      field :identifiers, [:array, [:model, "MerchantsPersonalIdentifiersItem"]], wire: "identifiers", required: false
+      field :identifiers, [:array, [:model, "PersonalIdentifier"]], wire: "identifiers", required: false
       ##
       # :attr_reader: citizenship
       # The Alpha-2 ISO code of the country where the Person is a citizen.
@@ -200,7 +290,7 @@ module SumUp
       field :phone_number, :string, wire: "phone_number", required: false
       ##
       # :attr_reader: address
-      field :address, [:model, "MerchantsAddress"], wire: "address", required: false
+      field :address, [:model, "Address"], wire: "address", required: false
       ##
       # :attr_reader: branding
       field :branding, [:model, "Branding"], wire: "branding", required: false
@@ -631,11 +721,11 @@ module SumUp
       ##
       # :attr_reader: address
       # The company's primary address.
-      field :address, [:model, "MerchantsAddress"], wire: "address", required: false
+      field :address, [:model, "Address"], wire: "address", required: false
       ##
       # :attr_reader: trading_address
       # A trading address is where your suppliers, banks or customers send you correspondence to. Trading address can be different to the company's registered address (`address`).
-      field :trading_address, [:model, "MerchantsAddress"], wire: "trading_address", required: false
+      field :trading_address, [:model, "Address"], wire: "trading_address", required: false
       ##
       # :attr_reader: identifiers
       field :identifiers, [:array, [:model, "CompanyIdentifier"]], wire: "identifiers", required: false
@@ -1382,7 +1472,7 @@ module SumUp
       ##
       # :attr_reader: address
       # Physical address of the Location.
-      field :address, [:model, "MerchantsAddress"], wire: "address", required: true
+      field :address, [:model, "Address"], wire: "address", required: true
       ##
       # :attr_reader: created_at
       # Time when the Location was created.
@@ -1671,107 +1761,6 @@ module SumUp
       field :change_status, :string, wire: "change_status", required: false
     end
 
-    # An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, `city` is `post_town`. In the United States, the top-level administrative unit used in addresses is `state`, whereas in Chile it's `region`.
-    # Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored.
-    # The street can be given either as free-form `street_address` lines or as structured `street_name`, `building_number` and `additional_address_lines`. If both are given, they must agree. At most two street lines are supported in total. Addresses written with structured street fields are returned with both the structured fields and the composed `street_address`. Addresses written with only `street_address` are returned without structured fields.
-    # Locations don't support the structured street fields yet and reject them.
-    class MerchantsAddress < Model
-      ##
-      # :attr_reader: street_address
-      field :street_address, [:array, :string], wire: "street_address", required: false
-      ##
-      # :attr_reader: street_name
-      # The name of the street, without the building number. Required when `building_number` or `additional_address_lines` is set. Together with the building number and separator, the composed street line must fit the 100 character database column.
-      field :street_name, :string, wire: "street_name", required: false
-      ##
-      # :attr_reader: building_number
-      # The building number of the address. It is not necessarily numeric, for example `12a` or `12-14`. Use `S/N` for addresses without a number. Requires `street_name`.
-      field :building_number, :string, wire: "building_number", required: false
-      ##
-      # :attr_reader: additional_address_lines
-      # Further street lines after the street name and building number, for example an apartment. At most one line is supported.
-      field :additional_address_lines, [:array, :string], wire: "additional_address_lines", required: false
-      ##
-      # :attr_reader: post_code
-      # The postal code (aka. zip code) of the address.
-      field :post_code, :string, wire: "post_code", required: false
-      ##
-      # :attr_reader: country
-      # The ISO3166-1 Alpha-2 code of the address country.
-      field :country, :string, wire: "country", required: true
-      ##
-      # :attr_reader: city
-      # The city of the address.
-      field :city, :string, wire: "city", required: false
-      ##
-      # :attr_reader: locality
-      # A locality represents a suburb or locality as used in postal addresses in Australia.
-      field :locality, :string, wire: "locality", required: false
-      ##
-      # :attr_reader: province
-      # The province where the address is located. This may not be relevant in some countries.
-      field :province, :string, wire: "province", required: false
-      ##
-      # :attr_reader: region
-      # The region where the address is located. This may not be relevant in some countries.
-      field :region, :string, wire: "region", required: false
-      ##
-      # :attr_reader: county
-      # A county is a geographic region of a country used for administrative or other purposes in some nations. Used in countries such as Ireland, Romania, etc.
-      field :county, :string, wire: "county", required: false
-      ##
-      # :attr_reader: autonomous_community
-      # In Spain, an autonomous community is the first sub-national level of political and administrative division.
-      field :autonomous_community, :string, wire: "autonomous_community", required: false
-      ##
-      # :attr_reader: post_town
-      # A post town is a required part of all postal addresses in the United Kingdom and Ireland, and a basic unit of the postal delivery system.
-      field :post_town, :string, wire: "post_town", required: false
-      ##
-      # :attr_reader: state
-      # Most often, a country has a single state, with various administrative divisions. The term "state" is sometimes used to refer to the federated polities that make up the federation. Used in countries such as the United States and Brazil.
-      field :state, :string, wire: "state", required: false
-      ##
-      # :attr_reader: neighborhood
-      # Locality level of the address. Used in countries such as Brazil or Chile.
-      field :neighborhood, :string, wire: "neighborhood", required: false
-      ##
-      # :attr_reader: commune
-      # In many countries, terms cognate with "commune" are used, referring to the community living in the area and the common interest. Used in countries such as Chile.
-      field :commune, :string, wire: "commune", required: false
-      ##
-      # :attr_reader: department
-      # A department (French: département, Spanish: departamento) is an administrative or political division in several countries. Used in countries such as Colombia.
-      field :department, :string, wire: "department", required: false
-      ##
-      # :attr_reader: municipality
-      # A municipality is usually a single administrative division having corporate status and powers of self-government or jurisdiction as granted by national and regional laws to which it is subordinate. Used in countries such as Colombia.
-      field :municipality, :string, wire: "municipality", required: false
-      ##
-      # :attr_reader: district
-      # A district is a type of administrative division that in some countries is managed by the local government. Used in countries such as Portugal.
-      field :district, :string, wire: "district", required: false
-      ##
-      # :attr_reader: zip_code
-      # A US system of postal codes used by the United States Postal Service (USPS).
-      field :zip_code, :string, wire: "zip_code", required: false
-      ##
-      # :attr_reader: eircode
-      # A postal address in Ireland.
-      field :eircode, :string, wire: "eircode", required: false
-    end
-
-    class MerchantsPersonalIdentifiersItem < Model
-      ##
-      # :attr_reader: ref
-      # The unique reference for the personal identifier type as defined in the country SDK.
-      field :ref, :string, wire: "ref", required: true
-      ##
-      # :attr_reader: value
-      # The value of the personal identifier.
-      field :value, :string, wire: "value", required: true
-    end
-
     # Modifiers are reported under line items and can be build from Item Catalog objects.
     # Modifiers has to be attached to an item and can't be sold and refunded alone.
     class ModifierItem < Model
@@ -1940,10 +1929,10 @@ module SumUp
       field :ownership, [:model, "Ownership"], wire: "ownership", required: false
       ##
       # :attr_reader: address
-      field :address, [:model, "MerchantsAddress"], wire: "address", required: false
+      field :address, [:model, "Address"], wire: "address", required: false
       ##
       # :attr_reader: identifiers
-      field :identifiers, [:array, [:model, "MerchantsPersonalIdentifiersItem"]], wire: "identifiers", required: false
+      field :identifiers, [:array, [:model, "PersonalIdentifier"]], wire: "identifiers", required: false
       ##
       # :attr_reader: citizenship
       # The Alpha-2 ISO code of the country where the Person is a citizen.
@@ -1999,6 +1988,17 @@ module SumUp
       ##
       # :attr_reader: address
       field :address, [:model, "AddressLegacy"], wire: "address", required: false
+    end
+
+    class PersonalIdentifier < Model
+      ##
+      # :attr_reader: ref
+      # The unique reference for the personal identifier type as defined in the country SDK.
+      field :ref, :string, wire: "ref", required: true
+      ##
+      # :attr_reader: value
+      # The value of the personal identifier.
+      field :value, :string, wire: "value", required: true
     end
 
     # Price information for items with positive amounts only.

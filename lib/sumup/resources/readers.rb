@@ -13,24 +13,6 @@ module SumUp
         @settings ||= ReaderSettings.new(@client)
       end
 
-      # Initiates a payment on the SumUp Go terminal identified by the reader ID.
-      #
-      # Use `client_transaction_id` as an idempotency key: retrying the request with the same value returns the result of the original payment instead of creating a duplicate.
-      # @return [Types::ReaderPaymentResponse]
-      def create_go_checkout(merchant_code:, reader_id:, body: UNSET, options: nil)
-        raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/go-checkout",
-          query: {}, body: body, options: options,
-          response_type: {200 => [:model, "ReaderPaymentResponse"]}, with_response: false)
-      end
-
-      def create_go_checkout_with_response(merchant_code:, reader_id:, body: UNSET, options: nil)
-        raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/go-checkout",
-          query: {}, body: body, options: options,
-          response_type: {200 => [:model, "ReaderPaymentResponse"]}, with_response: true)
-      end
-
       # List all readers of the merchant.
       # @return [Types::ListReadersResponse]
       def list(merchant_code:, options: nil)
