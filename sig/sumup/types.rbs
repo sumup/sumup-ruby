@@ -2,6 +2,29 @@
 
 module SumUp
   module Types
+    class Address < Model
+      attr_reader street_address: (Array[String])?
+      attr_reader street_name: (String)?
+      attr_reader building_number: (String)?
+      attr_reader additional_address_lines: (Array[String])?
+      attr_reader post_code: (String)?
+      attr_reader country: String
+      attr_reader city: (String)?
+      attr_reader locality: (String)?
+      attr_reader province: (String)?
+      attr_reader region: (String)?
+      attr_reader county: (String)?
+      attr_reader autonomous_community: (String)?
+      attr_reader post_town: (String)?
+      attr_reader state: (String)?
+      attr_reader neighborhood: (String)?
+      attr_reader commune: (String)?
+      attr_reader department: (String)?
+      attr_reader municipality: (String)?
+      attr_reader district: (String)?
+      attr_reader zip_code: (String)?
+      attr_reader eircode: (String)?
+    end
     class AddressLegacy < Model
       attr_reader city: (String)?
       attr_reader country: (String)?
@@ -34,8 +57,8 @@ module SumUp
       attr_reader phone_number: (String)?
       attr_reader relationships: (Array[String])?
       attr_reader ownership: (Types::Ownership)?
-      attr_reader address: (Types::MerchantsAddress)?
-      attr_reader identifiers: (Array[Types::MerchantsPersonalIdentifiersItem])?
+      attr_reader address: (Types::Address)?
+      attr_reader identifiers: (Array[Types::PersonalIdentifier])?
       attr_reader citizenship: (String)?
       attr_reader nationality: ((String | nil))?
       attr_reader country_of_residence: ((String | nil))?
@@ -60,7 +83,7 @@ module SumUp
       attr_reader website: (String)?
       attr_reader email: (String)?
       attr_reader phone_number: (String)?
-      attr_reader address: (Types::MerchantsAddress)?
+      attr_reader address: (Types::Address)?
       attr_reader branding: (Types::Branding)?
     end
     class Card < Model
@@ -185,8 +208,8 @@ module SumUp
       attr_reader name: (String)?
       attr_reader merchant_category_code: (String)?
       attr_reader legal_type: (String)?
-      attr_reader address: (Types::MerchantsAddress)?
-      attr_reader trading_address: (Types::MerchantsAddress)?
+      attr_reader address: (Types::Address)?
+      attr_reader trading_address: (Types::Address)?
       attr_reader identifiers: (Array[Types::CompanyIdentifier])?
       attr_reader phone_number: (String)?
       attr_reader website: (String)?
@@ -423,7 +446,7 @@ module SumUp
       attr_reader phone_number: (String)?
       attr_reader website: (String)?
       attr_reader is_default: bool
-      attr_reader address: Types::MerchantsAddress
+      attr_reader address: Types::Address
       attr_reader created_at: String
       attr_reader updated_at: String
     end
@@ -506,33 +529,6 @@ module SumUp
       attr_reader version: (String)?
       attr_reader change_status: (String)?
     end
-    class MerchantsAddress < Model
-      attr_reader street_address: (Array[String])?
-      attr_reader street_name: (String)?
-      attr_reader building_number: (String)?
-      attr_reader additional_address_lines: (Array[String])?
-      attr_reader post_code: (String)?
-      attr_reader country: String
-      attr_reader city: (String)?
-      attr_reader locality: (String)?
-      attr_reader province: (String)?
-      attr_reader region: (String)?
-      attr_reader county: (String)?
-      attr_reader autonomous_community: (String)?
-      attr_reader post_town: (String)?
-      attr_reader state: (String)?
-      attr_reader neighborhood: (String)?
-      attr_reader commune: (String)?
-      attr_reader department: (String)?
-      attr_reader municipality: (String)?
-      attr_reader district: (String)?
-      attr_reader zip_code: (String)?
-      attr_reader eircode: (String)?
-    end
-    class MerchantsPersonalIdentifiersItem < Model
-      attr_reader ref: String
-      attr_reader value: String
-    end
     class ModifierItem < Model
       attr_reader id: String
       attr_reader name: String
@@ -581,8 +577,8 @@ module SumUp
       attr_reader phone_number: (String)?
       attr_reader relationships: (Array[String])?
       attr_reader ownership: (Types::Ownership)?
-      attr_reader address: (Types::MerchantsAddress)?
-      attr_reader identifiers: (Array[Types::MerchantsPersonalIdentifiersItem])?
+      attr_reader address: (Types::Address)?
+      attr_reader identifiers: (Array[Types::PersonalIdentifier])?
       attr_reader citizenship: (String)?
       attr_reader nationality: ((String | nil))?
       attr_reader country_of_residence: ((String | nil))?
@@ -598,6 +594,10 @@ module SumUp
       attr_reader birth_date: (String)?
       attr_reader tax_id: (String)?
       attr_reader address: (Types::AddressLegacy)?
+    end
+    class PersonalIdentifier < Model
+      attr_reader ref: String
+      attr_reader value: String
     end
     class PositivePriceAmounts < Model
       attr_reader total_net_amount: Integer
