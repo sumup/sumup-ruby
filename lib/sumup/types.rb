@@ -4317,6 +4317,29 @@ module SumUp
     end
 
     # Known values; the API may return additional values.
+    module TransactionEventDetailsStatus
+      AUTH = "AUTH"
+      CHARGEBACK_COLLECTED = "CHARGEBACK_COLLECTED"
+      CHARGEBACK_REVERSAL = "CHARGEBACK_REVERSAL"
+      CHARGE_BACK = "CHARGE_BACK"
+      MISMATCHED = "MISMATCHED"
+      NON_COLLECTION = "NON_COLLECTION"
+      PAID_OUT = "PAID_OUT"
+      PAYOUT_CALCULATED = "PAYOUT_CALCULATED"
+      PAYOUT_CREATED = "PAYOUT_CREATED"
+      PAYOUT_FAILED = "PAYOUT_FAILED"
+      PENDING = "PENDING"
+      RECONCILED = "RECONCILED"
+      REFUNDED = "REFUNDED"
+      REFUND_PENDING = "REFUND_PENDING"
+      REPORTED_FRAUD = "REPORTED_FRAUD"
+      RETRIEVAL_REQUEST = "RETRIEVAL_REQUEST"
+      SETTLED = "SETTLED"
+      SETTLED_FOR_DECLINED = "SETTLED_FOR_DECLINED"
+      WITHHELD = "WITHHELD"
+    end
+
+    # Known values; the API may return additional values.
     module TransactionEventStatus
       FAILED = "FAILED"
       PAID_OUT = "PAID_OUT"
