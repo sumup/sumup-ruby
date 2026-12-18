@@ -1448,6 +1448,27 @@ module SumUp
     module TokenTokenType
       BEARER: String
     end
+    module TransactionEventDetailsStatus
+      AUTH: String
+      CHARGEBACK_COLLECTED: String
+      CHARGEBACK_REVERSAL: String
+      CHARGE_BACK: String
+      MISMATCHED: String
+      NON_COLLECTION: String
+      PAID_OUT: String
+      PAYOUT_CALCULATED: String
+      PAYOUT_CREATED: String
+      PAYOUT_FAILED: String
+      PENDING: String
+      RECONCILED: String
+      REFUNDED: String
+      REFUND_PENDING: String
+      REPORTED_FRAUD: String
+      RETRIEVAL_REQUEST: String
+      SETTLED: String
+      SETTLED_FOR_DECLINED: String
+      WITHHELD: String
+    end
     module TransactionEventStatus
       FAILED: String
       PAID_OUT: String
