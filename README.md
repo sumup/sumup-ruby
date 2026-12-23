@@ -26,7 +26,7 @@ Then run `bundle install`.
 ## Usage
 
 Create a [sandbox merchant](https://developer.sumup.com/online-payments/testing/)
-and an [API key](https://developer.sumup.com/tools/authorization/api-keys/).
+and an [API key](https://developer.sumup.com/developer-resources/authorization/api-keys/).
 Set `SUMUP_API_KEY` and `SUMUP_MERCHANT_CODE` in your environment.
 
 ### Create a checkout
