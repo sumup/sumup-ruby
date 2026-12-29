@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"fmt"
 	"slices"
 	"strings"
 )
@@ -21,7 +22,8 @@ type sample struct {
 	ID          string `json:"id"`
 	OperationID string `json:"operationId"`
 	HTTPMethod  string `json:"httpMethod"`
-	Path        string `json:"path"`
+	Path        string `json:"path,omitempty"`
+	EventType   string `json:"eventType,omitempty"`
 	Sample      string `json:"sample"`
 	Example     string `json:"example,omitempty"`
 }
@@ -100,6 +102,28 @@ func (g *generator) samples(version string) catalog {
 			}
 			out.Samples = append(out.Samples, sample{ID: id, OperationID: op.id, HTTPMethod: op.verb, Path: op.path, Sample: code, Example: example.key})
 		}
+	}
+	for _, event := range g.events() {
+		code := fmt.Sprintf(`require "sumup"
+
+client = SumUp::Client.new(api_key: ENV.fetch("SUMUP_API_KEY"))
+handler = client.events_handler(
+  secret: ENV.fetch("SUMUP_EVENT_SECRET"),
+  fallback: ->(_event) {}
+)
+
+# Select %[2]s under Event destinations in the SumUp Dashboard.
+handler.on(SumUp::%[1]s::TYPE) do |event|
+  puts event.id
+end
+`, event.name, event.typ)
+		out.Samples = append(out.Samples, sample{
+			ID:          event.operationID,
+			OperationID: event.operationID,
+			HTTPMethod:  "POST",
+			EventType:   event.typ,
+			Sample:      code,
+		})
 	}
 	slices.SortFunc(out.Samples, func(a, b sample) int { return cmp.Compare(a.ID, b.ID) })
 	return out
