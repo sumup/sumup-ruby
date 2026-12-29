@@ -54,8 +54,8 @@ and is not committed. `rake test` and `rake examples` export a fresh catalogue
 before executing its samples against fake transports.
 
 Each webhook sample uses the POST operation ID as its ID and includes the
-event name in `eventType` instead of a request `path`. It shows which event to
-select in the SumUp Dashboard and how to register a callback for it.
+event name in `eventType` instead of a request `path`. It shows how to
+register a callback for the event.
 
 ```sh
 bundle exec rake samples                    # Export to code-samples.json

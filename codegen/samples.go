@@ -112,11 +112,10 @@ handler = client.events_handler(
   fallback: ->(_event) {}
 )
 
-# Select %[2]s under Event destinations in the SumUp Dashboard.
-handler.on(SumUp::%[1]s::TYPE) do |event|
+handler.on(SumUp::%s::TYPE) do |event|
   puts event.id
 end
-`, event.name, event.typ)
+`, event.name)
 		out.Samples = append(out.Samples, sample{
 			ID:          event.operationID,
 			OperationID: event.operationID,
