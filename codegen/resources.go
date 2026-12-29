@@ -160,15 +160,22 @@ func (g *generator) renderResourceRBS(tag string, entries []operation, children 
 }
 
 type event struct {
-	typ, name, resourceType string
-	objectType              descriptor
+	operationID, typ, name, resourceType string
+	objectType                           descriptor
 }
 
 func (g *generator) events() []event {
 	events := []event{}
 	for _, m := range sortedMembers(asObject(g.spec.get("webhooks"))) {
 		op := asObject(g.resolve(asObject(m.value)).get("post"))
-		events = append(events, event{typ: m.key, name: constant(strings.TrimSuffix(asString(op.get("operationId")), "Webhook")) + "Event", objectType: g.describe(asObject(op.get("x-object")), "EventResource"), resourceType: asString(op.get("x-object-type"))})
+		id := asString(op.get("operationId"))
+		events = append(events, event{
+			operationID:  id,
+			typ:          m.key,
+			name:         constant(strings.TrimSuffix(id, "Webhook")) + "Event",
+			objectType:   g.describe(asObject(op.get("x-object")), "EventResource"),
+			resourceType: asString(op.get("x-object-type")),
+		})
 	}
 	return events
 }

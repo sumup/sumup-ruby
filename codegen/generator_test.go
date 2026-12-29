@@ -257,7 +257,7 @@ func TestSamplesCommand(t *testing.T) {
 	for _, s := range output.Samples {
 		ids[s.OperationID] = true
 	}
-	if len(ids) != len(g.operations) {
+	if len(ids) != len(g.operations)+len(g.events()) {
 		t.Fatal("sample catalogue omits operations")
 	}
 }
