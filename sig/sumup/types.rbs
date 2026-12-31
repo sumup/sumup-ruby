@@ -1286,8 +1286,11 @@ module SumUp
       NA: String
     end
     module EventObjectType
+      CHECKOUT: String
       MEMBER: String
       READER: String
+      ROLE: String
+      SALE: String
     end
     module EventType
       CHECKOUTS_CREATED: String
