@@ -10,13 +10,13 @@ module SumUp
       # Retrieve the transaction afterwards to inspect its refunded amount and refund events. The transaction must be eligible for a refund; see the error responses for invalid amounts, permissions, and processing failures.
       # @return [Types::RefundTransactionResponse]
       def refund(merchant_code:, transaction_id:, body: UNSET, options: nil)
-        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payments/#{path_segment(transaction_id)}/refunds",
+        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payments/#{path_segment(transaction_id)}/refunds", operation_id: "RefundTransaction",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "RefundTransactionResponse"]}, with_response: false)
       end
 
       def refund_with_response(merchant_code:, transaction_id:, body: UNSET, options: nil)
-        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payments/#{path_segment(transaction_id)}/refunds",
+        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payments/#{path_segment(transaction_id)}/refunds", operation_id: "RefundTransaction",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "RefundTransactionResponse"]}, with_response: true)
       end
@@ -28,13 +28,13 @@ module SumUp
       # - `client_transaction_id`
       # @return [Types::TransactionFull]
       def get(merchant_code:, id: UNSET, transaction_code: UNSET, foreign_transaction_id: UNSET, client_transaction_id: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions",
+        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions", operation_id: "GetTransactionV2.1",
           query: {"id" => id, "transaction_code" => transaction_code, "foreign_transaction_id" => foreign_transaction_id, "client_transaction_id" => client_transaction_id}, options: options,
           response_type: {200 => [:model, "TransactionFull"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, id: UNSET, transaction_code: UNSET, foreign_transaction_id: UNSET, client_transaction_id: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions",
+        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions", operation_id: "GetTransactionV2.1",
           query: {"id" => id, "transaction_code" => transaction_code, "foreign_transaction_id" => foreign_transaction_id, "client_transaction_id" => client_transaction_id}, options: options,
           response_type: {200 => [:model, "TransactionFull"]}, with_response: true)
       end
@@ -44,13 +44,13 @@ module SumUp
       # To request another page, use the query string from the relevant link's `href` with this history endpoint. Use `changes_since` when retrieving transactions modified since a previous synchronization, including transactions created earlier whose status has changed.
       # @return [Types::ListTransactionsV21Response]
       def list(merchant_code:, transaction_code: UNSET, order: UNSET, limit: UNSET, users: UNSET, statuses: UNSET, payment_types: UNSET, entry_modes: UNSET, types: UNSET, changes_since: UNSET, newest_time: UNSET, newest_ref: UNSET, oldest_time: UNSET, oldest_ref: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions/history",
+        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions/history", operation_id: "ListTransactionsV2.1",
           query: {"transaction_code" => transaction_code, "order" => order, "limit" => limit, "users[]" => users, "statuses[]" => statuses, "payment_types[]" => payment_types, "entry_modes[]" => entry_modes, "types[]" => types, "changes_since" => changes_since, "newest_time" => newest_time, "newest_ref" => newest_ref, "oldest_time" => oldest_time, "oldest_ref" => oldest_ref}, options: options,
           response_type: {200 => [:model, "ListTransactionsV21Response"]}, with_response: false)
       end
 
       def list_with_response(merchant_code:, transaction_code: UNSET, order: UNSET, limit: UNSET, users: UNSET, statuses: UNSET, payment_types: UNSET, entry_modes: UNSET, types: UNSET, changes_since: UNSET, newest_time: UNSET, newest_ref: UNSET, oldest_time: UNSET, oldest_ref: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions/history",
+        @client.request(method: "GET", path: "/v2.1/merchants/#{path_segment(merchant_code)}/transactions/history", operation_id: "ListTransactionsV2.1",
           query: {"transaction_code" => transaction_code, "order" => order, "limit" => limit, "users[]" => users, "statuses[]" => statuses, "payment_types[]" => payment_types, "entry_modes[]" => entry_modes, "types[]" => types, "changes_since" => changes_since, "newest_time" => newest_time, "newest_ref" => newest_ref, "oldest_time" => oldest_time, "oldest_ref" => oldest_ref}, options: options,
           response_type: {200 => [:model, "ListTransactionsV21Response"]}, with_response: true)
       end

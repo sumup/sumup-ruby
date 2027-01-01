@@ -82,6 +82,12 @@ Online checkout amounts use major units (`19.99` EUR); reader amounts use minor
 units (`1999` cents). Starting a reader checkout does not confirm payment. Follow
 its status notifications and verify the transaction through the API.
 
+### API deprecation warnings
+
+When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `Kernel#warn` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+
+Pass `deprecation_handler: nil` to `SumUp::Client.new` to disable warnings, or pass `deprecation_handler: ->(notice) { logger.warn(notice) }` to handle them yourself.
+
 ### Handle errors
 
 ```ruby

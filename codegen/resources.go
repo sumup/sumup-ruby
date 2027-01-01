@@ -79,7 +79,7 @@ func (g *generator) renderResource(tag string, entries []operation, children []s
 					b.WriteString("        raise ArgumentError, \"request body is required\" if body.equal?(UNSET)\n")
 				}
 			}
-			fmt.Fprintf(&b, "        @client.request(method: %s, path: \"%s\",\n", quote(op.verb), path)
+			fmt.Fprintf(&b, "        @client.request(method: %s, path: \"%s\", operation_id: %s,\n", quote(op.verb), path, quote(op.id))
 			body := ""
 			if op.body != nil {
 				body = "body: body, "

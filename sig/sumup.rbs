@@ -66,11 +66,19 @@ module SumUp
     def inspect: () -> String
   end
 
+  class DeprecationNotice < Data
+    attr_reader operation_id: String
+    attr_reader deprecated_at: Time?
+    attr_reader sunset_at: Time?
+    attr_reader successor_version: String?
+    attr_reader documentation: String?
+  end
+
   class Client
     DEFAULT_BASE_URL: String
     attr_reader base_url: String
-    def initialize: (?api_key: String?, ?base_url: String, ?timeout: Numeric, ?open_timeout: Numeric, ?max_retries: Integer, ?transport: _Transport, ?headers: Hash[String | Symbol, String], ?sleeper: ^(Numeric) -> untyped) -> void
-    def request: (method: String, path: String, ?query: attributes, ?body: untyped, ?options: request_options, ?response_type: untyped, ?with_response: bool) -> untyped
+    def initialize: (?api_key: String?, ?base_url: String, ?timeout: Numeric, ?open_timeout: Numeric, ?max_retries: Integer, ?transport: _Transport, ?headers: Hash[String | Symbol, String], ?sleeper: ^(Numeric) -> untyped, ?deprecation_handler: (^(DeprecationNotice) -> untyped)?) -> void
+    def request: (method: String, path: String, ?operation_id: String?, ?query: attributes, ?body: untyped, ?options: request_options, ?response_type: untyped, ?with_response: bool) -> untyped
     def events_handler: (secret: String, fallback: ^(EventNotification) -> untyped) ?{ (EventsHandler) -> untyped } -> EventsHandler
     def parse_event_notification_without_verification: (String) -> EventNotification
     def inspect: () -> String

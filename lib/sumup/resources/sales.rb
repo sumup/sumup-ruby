@@ -12,13 +12,13 @@ module SumUp
       # only fully-paid sales. Use `POST /sales/search` for filtered queries.
       # @return [Types::SalePage]
       def list(merchant_code:, pagination_token: UNSET, pagination_limit: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales",
+        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales", operation_id: "ListSalesV10",
           query: {"pagination_token" => pagination_token, "pagination_limit" => pagination_limit}, options: options,
           response_type: {200 => [:model, "SalePage"]}, with_response: false)
       end
 
       def list_with_response(merchant_code:, pagination_token: UNSET, pagination_limit: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales",
+        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales", operation_id: "ListSalesV10",
           query: {"pagination_token" => pagination_token, "pagination_limit" => pagination_limit}, options: options,
           response_type: {200 => [:model, "SalePage"]}, with_response: true)
       end
@@ -33,14 +33,14 @@ module SumUp
       # @return [Types::SaleSearchResponse]
       def search(merchant_code:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/search",
+        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/search", operation_id: "SearchSalesV10",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "SaleSearchResponse"]}, with_response: false)
       end
 
       def search_with_response(merchant_code:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/search",
+        @client.request(method: "POST", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/search", operation_id: "SearchSalesV10",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "SaleSearchResponse"]}, with_response: true)
       end
@@ -49,13 +49,13 @@ module SumUp
       # Non-finalised sales are never returned; only fully-paid sales.
       # @return [Types::Sale]
       def get(merchant_code:, sale_id:, options: nil)
-        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/#{path_segment(sale_id)}",
+        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/#{path_segment(sale_id)}", operation_id: "GetSaleV10",
           query: {}, options: options,
           response_type: {200 => [:model, "Sale"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, sale_id:, options: nil)
-        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/#{path_segment(sale_id)}",
+        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/sales/#{path_segment(sale_id)}", operation_id: "GetSaleV10",
           query: {}, options: options,
           response_type: {200 => [:model, "Sale"]}, with_response: true)
       end

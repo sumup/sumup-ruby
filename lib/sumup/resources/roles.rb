@@ -8,13 +8,13 @@ module SumUp
       # List merchant's custom roles.
       # @return [Types::ListMerchantRolesResponse]
       def list(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles", operation_id: "ListMerchantRoles",
           query: {}, options: options,
           response_type: {200 => [:model, "ListMerchantRolesResponse"]}, with_response: false)
       end
 
       def list_with_response(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles", operation_id: "ListMerchantRoles",
           query: {}, options: options,
           response_type: {200 => [:model, "ListMerchantRolesResponse"]}, with_response: true)
       end
@@ -23,14 +23,14 @@ module SumUp
       # @return [Types::Role]
       def create(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles", operation_id: "CreateMerchantRole",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Role"]}, with_response: false)
       end
 
       def create_with_response(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles", operation_id: "CreateMerchantRole",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Role"]}, with_response: true)
       end
@@ -38,13 +38,13 @@ module SumUp
       # Retrieve a custom role by ID.
       # @return [Types::Role]
       def get(merchant_code:, role_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}", operation_id: "GetMerchantRole",
           query: {}, options: options,
           response_type: {200 => [:model, "Role"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, role_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}", operation_id: "GetMerchantRole",
           query: {}, options: options,
           response_type: {200 => [:model, "Role"]}, with_response: true)
       end
@@ -52,13 +52,13 @@ module SumUp
       # Delete a custom role.
       # @return [nil]
       def delete(merchant_code:, role_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}",
+        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}", operation_id: "DeleteMerchantRole",
           query: {}, options: options,
           response_type: {200 => :nil}, with_response: false)
       end
 
       def delete_with_response(merchant_code:, role_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}",
+        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}", operation_id: "DeleteMerchantRole",
           query: {}, options: options,
           response_type: {200 => :nil}, with_response: true)
       end
@@ -69,14 +69,14 @@ module SumUp
       # @return [Types::Role]
       def update(merchant_code:, role_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}",
+        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}", operation_id: "UpdateMerchantRole",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Role"]}, with_response: false)
       end
 
       def update_with_response(merchant_code:, role_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}",
+        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/roles/#{path_segment(role_id)}", operation_id: "UpdateMerchantRole",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Role"]}, with_response: true)
       end

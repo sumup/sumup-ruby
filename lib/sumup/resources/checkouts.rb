@@ -8,13 +8,13 @@ module SumUp
       # Lists the payment methods available to the merchant for checkout payments. Use the optional amount and currency filters to check eligibility for a particular payment before presenting payment options to the payer.
       # @return [Types::GetPaymentMethodsResponse]
       def list_available_payment_methods(merchant_code:, amount: UNSET, currency: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/payment-methods",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/payment-methods", operation_id: "GetPaymentMethods",
           query: {"amount" => amount, "currency" => currency}, options: options,
           response_type: {200 => [:model, "GetPaymentMethodsResponse"]}, with_response: false)
       end
 
       def list_available_payment_methods_with_response(merchant_code:, amount: UNSET, currency: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/payment-methods",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/payment-methods", operation_id: "GetPaymentMethods",
           query: {"amount" => amount, "currency" => currency}, options: options,
           response_type: {200 => [:model, "GetPaymentMethodsResponse"]}, with_response: true)
       end
@@ -28,14 +28,14 @@ module SumUp
       # @return [Types::Checkout]
       def create(body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/checkouts",
+        @client.request(method: "POST", path: "/v0.1/checkouts", operation_id: "CreateCheckout",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Checkout"]}, with_response: false)
       end
 
       def create_with_response(body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/checkouts",
+        @client.request(method: "POST", path: "/v0.1/checkouts", operation_id: "CreateCheckout",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Checkout"]}, with_response: true)
       end
@@ -43,13 +43,13 @@ module SumUp
       # Lists created checkout resources according to the applied `checkout_reference`.
       # @return [Array[Types::CheckoutSuccess]]
       def list(checkout_reference: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/checkouts",
+        @client.request(method: "GET", path: "/v0.1/checkouts", operation_id: "ListCheckouts",
           query: {"checkout_reference" => checkout_reference}, options: options,
           response_type: {200 => [:array, [:model, "CheckoutSuccess"]]}, with_response: false)
       end
 
       def list_with_response(checkout_reference: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/checkouts",
+        @client.request(method: "GET", path: "/v0.1/checkouts", operation_id: "ListCheckouts",
           query: {"checkout_reference" => checkout_reference}, options: options,
           response_type: {200 => [:array, [:model, "CheckoutSuccess"]]}, with_response: true)
       end
@@ -57,13 +57,13 @@ module SumUp
       # Retrieves a checkout by its SumUp `checkout_id`. After processing a payment, returning from a redirect, or receiving a checkout notification, retrieve the checkout to confirm its current `status` before updating your order or displaying the payment outcome to the payer.
       # @return [Types::CheckoutSuccess]
       def get(checkout_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "GET", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "GetCheckout",
           query: {}, options: options,
           response_type: {200 => [:model, "CheckoutSuccess"]}, with_response: false)
       end
 
       def get_with_response(checkout_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "GET", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "GetCheckout",
           query: {}, options: options,
           response_type: {200 => [:model, "CheckoutSuccess"]}, with_response: true)
       end
@@ -74,14 +74,14 @@ module SumUp
       # @return [Types::Checkout]
       def update(checkout_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "PATCH", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "UpdateCheckout",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Checkout"]}, with_response: false)
       end
 
       def update_with_response(checkout_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "PATCH", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "UpdateCheckout",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Checkout"]}, with_response: true)
       end
@@ -98,14 +98,14 @@ module SumUp
       # @return [(Types::CheckoutSuccess | Types::CheckoutAccepted)]
       def process(checkout_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "PUT", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "PUT", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "ProcessCheckout",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "CheckoutSuccess"], 202 => [:model, "CheckoutAccepted"]}, with_response: false)
       end
 
       def process_with_response(checkout_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "PUT", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "PUT", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "ProcessCheckout",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "CheckoutSuccess"], 202 => [:model, "CheckoutAccepted"]}, with_response: true)
       end
@@ -113,13 +113,13 @@ module SumUp
       # Deactivates an identified checkout resource. If the checkout has already been processed it can not be deactivated.
       # @return [Types::Checkout]
       def deactivate(checkout_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "DELETE", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "DeactivateCheckout",
           query: {}, options: options,
           response_type: {200 => [:model, "Checkout"]}, with_response: false)
       end
 
       def deactivate_with_response(checkout_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/checkouts/#{path_segment(checkout_id)}",
+        @client.request(method: "DELETE", path: "/v0.1/checkouts/#{path_segment(checkout_id)}", operation_id: "DeactivateCheckout",
           query: {}, options: options,
           response_type: {200 => [:model, "Checkout"]}, with_response: true)
       end
@@ -132,13 +132,13 @@ module SumUp
       # session object that your frontend should pass to Apple's JavaScript API.
       # @return [Hash[String, untyped]]
       def create_apple_pay_session(checkout_id:, body: UNSET, options: nil)
-        @client.request(method: "PUT", path: "/v0.2/checkouts/#{path_segment(checkout_id)}/apple-pay-session",
+        @client.request(method: "PUT", path: "/v0.2/checkouts/#{path_segment(checkout_id)}/apple-pay-session", operation_id: "CreateApplePaySession",
           query: {}, body: body, options: options,
           response_type: {200 => [:map, :any]}, with_response: false)
       end
 
       def create_apple_pay_session_with_response(checkout_id:, body: UNSET, options: nil)
-        @client.request(method: "PUT", path: "/v0.2/checkouts/#{path_segment(checkout_id)}/apple-pay-session",
+        @client.request(method: "PUT", path: "/v0.2/checkouts/#{path_segment(checkout_id)}/apple-pay-session", operation_id: "CreateApplePaySession",
           query: {}, body: body, options: options,
           response_type: {200 => [:map, :any]}, with_response: true)
       end

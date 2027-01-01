@@ -8,13 +8,13 @@ module SumUp
       # Lists merchant members.
       # @return [Types::ListMerchantMembersResponse]
       def list(merchant_code:, offset: UNSET, limit: UNSET, scroll: UNSET, email: UNSET, user_id: UNSET, status: UNSET, roles: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members", operation_id: "ListMerchantMembers",
           query: {"offset" => offset, "limit" => limit, "scroll" => scroll, "email" => email, "user.id" => user_id, "status" => status, "roles" => roles}, options: options,
           response_type: {200 => [:model, "ListMerchantMembersResponse"]}, with_response: false)
       end
 
       def list_with_response(merchant_code:, offset: UNSET, limit: UNSET, scroll: UNSET, email: UNSET, user_id: UNSET, status: UNSET, roles: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members", operation_id: "ListMerchantMembers",
           query: {"offset" => offset, "limit" => limit, "scroll" => scroll, "email" => email, "user.id" => user_id, "status" => status, "roles" => roles}, options: options,
           response_type: {200 => [:model, "ListMerchantMembersResponse"]}, with_response: true)
       end
@@ -26,14 +26,14 @@ module SumUp
       # @return [Types::Member]
       def create(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members", operation_id: "CreateMerchantMember",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Member"]}, with_response: false)
       end
 
       def create_with_response(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members", operation_id: "CreateMerchantMember",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Member"]}, with_response: true)
       end
@@ -41,13 +41,13 @@ module SumUp
       # Retrieve a merchant member.
       # @return [Types::Member]
       def get(merchant_code:, member_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}", operation_id: "GetMerchantMember",
           query: {}, options: options,
           response_type: {200 => [:model, "Member"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, member_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}", operation_id: "GetMerchantMember",
           query: {}, options: options,
           response_type: {200 => [:model, "Member"]}, with_response: true)
       end
@@ -59,14 +59,14 @@ module SumUp
       # @return [Types::Member]
       def update(merchant_code:, member_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PUT", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}",
+        @client.request(method: "PUT", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}", operation_id: "UpdateMerchantMember",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Member"]}, with_response: false)
       end
 
       def update_with_response(merchant_code:, member_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PUT", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}",
+        @client.request(method: "PUT", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}", operation_id: "UpdateMerchantMember",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Member"]}, with_response: true)
       end
@@ -74,13 +74,13 @@ module SumUp
       # Deletes a merchant member.
       # @return [nil]
       def delete(merchant_code:, member_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}",
+        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}", operation_id: "DeleteMerchantMember",
           query: {}, options: options,
           response_type: {200 => :nil}, with_response: false)
       end
 
       def delete_with_response(merchant_code:, member_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}",
+        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/members/#{path_segment(member_id)}", operation_id: "DeleteMerchantMember",
           query: {}, options: options,
           response_type: {200 => :nil}, with_response: true)
       end

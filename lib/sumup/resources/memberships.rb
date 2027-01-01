@@ -8,13 +8,13 @@ module SumUp
       # List memberships of the current user.
       # @return [Types::ListMembershipsResponse]
       def list(offset: UNSET, limit: UNSET, kind: UNSET, status: UNSET, resource_type: UNSET, resource_attributes_sandbox: UNSET, resource_name: UNSET, resource_id: UNSET, resource_parent_id: UNSET, resource_parent_type: UNSET, roles: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/memberships",
+        @client.request(method: "GET", path: "/v0.1/memberships", operation_id: "ListMemberships",
           query: {"offset" => offset, "limit" => limit, "kind" => kind, "status" => status, "resource.type" => resource_type, "resource.attributes.sandbox" => resource_attributes_sandbox, "resource.name" => resource_name, "resource.id" => resource_id, "resource.parent.id" => resource_parent_id, "resource.parent.type" => resource_parent_type, "roles" => roles}, options: options,
           response_type: {200 => [:model, "ListMembershipsResponse"]}, with_response: false)
       end
 
       def list_with_response(offset: UNSET, limit: UNSET, kind: UNSET, status: UNSET, resource_type: UNSET, resource_attributes_sandbox: UNSET, resource_name: UNSET, resource_id: UNSET, resource_parent_id: UNSET, resource_parent_type: UNSET, roles: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v0.1/memberships",
+        @client.request(method: "GET", path: "/v0.1/memberships", operation_id: "ListMemberships",
           query: {"offset" => offset, "limit" => limit, "kind" => kind, "status" => status, "resource.type" => resource_type, "resource.attributes.sandbox" => resource_attributes_sandbox, "resource.name" => resource_name, "resource.id" => resource_id, "resource.parent.id" => resource_parent_id, "resource.parent.type" => resource_parent_type, "roles" => roles}, options: options,
           response_type: {200 => [:model, "ListMembershipsResponse"]}, with_response: true)
       end

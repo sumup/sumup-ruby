@@ -11,14 +11,14 @@ module SumUp
       # @return [Types::ReaderPaymentResponse]
       def create_on_go(merchant_code:, reader_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/go-checkout",
+        @client.request(method: "POST", path: "/v0/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/go-checkout", operation_id: "CreateGoReaderCheckout",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "ReaderPaymentResponse"]}, with_response: false)
       end
 
       def create_on_go_with_response(merchant_code:, reader_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/go-checkout",
+        @client.request(method: "POST", path: "/v0/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/go-checkout", operation_id: "CreateGoReaderCheckout",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "ReaderPaymentResponse"]}, with_response: true)
       end
@@ -41,14 +41,14 @@ module SumUp
       # @return [Types::Readers::Checkouts::CreateResponse]
       def create(merchant_code:, reader_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout", operation_id: "CreateReaderCheckout",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Readers::Checkouts::CreateResponse"]}, with_response: false)
       end
 
       def create_with_response(merchant_code:, reader_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout", operation_id: "CreateReaderCheckout",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Readers::Checkouts::CreateResponse"]}, with_response: true)
       end
@@ -69,13 +69,13 @@ module SumUp
       # **Note**: If the target device is a Solo, it must be in version 3.3.28.0 or higher.
       # @return [nil]
       def terminate(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/terminate",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/terminate", operation_id: "CreateReaderTerminate",
           query: {}, options: options,
           response_type: {202 => :nil}, with_response: false)
       end
 
       def terminate_with_response(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/terminate",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/terminate", operation_id: "CreateReaderTerminate",
           query: {}, options: options,
           response_type: {202 => :nil}, with_response: true)
       end
@@ -83,13 +83,13 @@ module SumUp
       # Get a Checkout for a Reader.
       # @return [Types::Readers::Checkouts::GetResponse]
       def get(merchant_code:, reader_id:, checkout_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout/#{path_segment(checkout_id)}",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout/#{path_segment(checkout_id)}", operation_id: "GetReaderCheckout",
           query: {}, options: options,
           response_type: {200 => [:model, "Readers::Checkouts::GetResponse"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, reader_id:, checkout_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout/#{path_segment(checkout_id)}",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/checkout/#{path_segment(checkout_id)}", operation_id: "GetReaderCheckout",
           query: {}, options: options,
           response_type: {200 => [:model, "Readers::Checkouts::GetResponse"]}, with_response: true)
       end
