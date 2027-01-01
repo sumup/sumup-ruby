@@ -123,7 +123,8 @@ type operation struct {
 	parameters                             []object
 	body                                   object
 	bodyType                               descriptor
-	bodyRequired, deprecated               bool
+	bodyRequired                           bool
+	deprecationDoc                         string
 	examples                               object
 	responseType                           descriptor
 	responses                              []response
@@ -168,7 +169,7 @@ func (g *generator) collect() error {
 			if id == "" || len(tags) == 0 {
 				return fmt.Errorf("operation %s %s needs an operationId and tag", entry.key, path.key)
 			}
-			op := operation{id: id, tag: tags[0], name: snake(cmp.Or(asString(asObject(raw.get("x-codegen")).get("method_name")), id)), verb: strings.ToUpper(entry.key), path: path.key, description: cmp.Or(asString(raw.get("description")), asString(raw.get("summary"))), deprecated: truth(raw.get("deprecated"))}
+			op := operation{id: id, tag: tags[0], name: snake(cmp.Or(asString(asObject(raw.get("x-codegen")).get("method_name")), id)), verb: strings.ToUpper(entry.key), path: path.key, description: cmp.Or(asString(raw.get("description")), asString(raw.get("summary"))), deprecationDoc: deprecationNotice(raw)}
 			for _, param := range append(slices.Clone(asArray(item.get("parameters"))), asArray(raw.get("parameters"))...) {
 				p := g.resolve(asObject(param))
 				index := slices.IndexFunc(op.parameters, func(existing object) bool {
