@@ -13,14 +13,14 @@ module SumUp
       # @return [Types::Token]
       def create(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/tokens", operation_id: "CreateMerchantToken",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/tokens",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Token"]}, with_response: false)
       end
 
       def create_with_response(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/tokens", operation_id: "CreateMerchantToken",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/tokens",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Token"]}, with_response: true)
       end

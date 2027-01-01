@@ -14,13 +14,13 @@ module SumUp
       # The response may include the menu lock PIN.
       # @return [Types::Readers::Settings::GetResponse]
       def get(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings", operation_id: "GetReaderSettings",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings",
           query: {}, options: options,
           response_type: {200 => [:model, "Readers::Settings::GetResponse"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings", operation_id: "GetReaderSettings",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings",
           query: {}, options: options,
           response_type: {200 => [:model, "Readers::Settings::GetResponse"]}, with_response: true)
       end
@@ -37,14 +37,14 @@ module SumUp
       # @return [Types::Readers::Settings::UpdateResponse]
       def update(merchant_code:, reader_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings", operation_id: "UpdateReaderSettings",
+        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Readers::Settings::UpdateResponse"]}, with_response: false)
       end
 
       def update_with_response(merchant_code:, reader_id:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings", operation_id: "UpdateReaderSettings",
+        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/settings",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Readers::Settings::UpdateResponse"]}, with_response: true)
       end

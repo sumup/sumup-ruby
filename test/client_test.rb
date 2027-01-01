@@ -15,14 +15,10 @@ class ClientTest < Minitest::Test
     client.checkouts.get_with_response(checkout_id: "second")
     assert_equal 2, output.string.lines.size
     assert_includes output.string, "WARN"
-    assert_includes output.string, "sumup.api.deprecation"
-    assert_includes output.string, "GetCheckout"
-    assert_includes output.string, "2027-01-01T00:00:00Z"
-    assert_includes output.string, "/v2"
-    assert_includes output.string, "/guide"
+    assert_includes output.string, "SumUp API deprecation notice. Deprecated as of 2027-01-01T00:00:00Z. Use /v2 instead. See /guide"
     refute_includes output.string, "first"
     client.checkouts.get(checkout_id: "third")
-    assert_includes output.string, "2027-07-01T00:00:00Z"
+    assert_includes output.string, "Scheduled for removal on 2027-07-01T00:00:00Z."
   end
 
   def test_logging_is_optional_and_cannot_interrupt_a_request

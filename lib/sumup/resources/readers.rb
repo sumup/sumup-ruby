@@ -16,13 +16,13 @@ module SumUp
       # List all readers of the merchant.
       # @return [Types::ListReadersResponse]
       def list(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers", operation_id: "ListReaders",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers",
           query: {}, options: options,
           response_type: {200 => [:model, "ListReadersResponse"]}, with_response: false)
       end
 
       def list_with_response(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers", operation_id: "ListReaders",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers",
           query: {}, options: options,
           response_type: {200 => [:model, "ListReadersResponse"]}, with_response: true)
       end
@@ -31,14 +31,14 @@ module SumUp
       # @return [Types::Reader]
       def create(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers", operation_id: "CreateReader",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Reader"]}, with_response: false)
       end
 
       def create_with_response(merchant_code:, body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers", operation_id: "CreateReader",
+        @client.request(method: "POST", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Reader"]}, with_response: true)
       end
@@ -47,14 +47,14 @@ module SumUp
       # @return [Types::Reader]
       def get(merchant_code:, reader_id:, if_modified_since: UNSET, options: nil)
         options = merge_header_options(options, {"If-Modified-Since" => if_modified_since})
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}", operation_id: "GetReader",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Reader"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, reader_id:, if_modified_since: UNSET, options: nil)
         options = merge_header_options(options, {"If-Modified-Since" => if_modified_since})
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}", operation_id: "GetReader",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Reader"]}, with_response: true)
       end
@@ -62,13 +62,13 @@ module SumUp
       # Delete a reader.
       # @return [nil]
       def delete(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}", operation_id: "DeleteReader",
+        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}",
           query: {}, options: options,
           response_type: {200 => :nil}, with_response: false)
       end
 
       def delete_with_response(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}", operation_id: "DeleteReader",
+        @client.request(method: "DELETE", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}",
           query: {}, options: options,
           response_type: {200 => :nil}, with_response: true)
       end
@@ -79,14 +79,14 @@ module SumUp
       # @return [Types::Reader]
       def update(merchant_code:, reader_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}", operation_id: "UpdateReader",
+        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Reader"]}, with_response: false)
       end
 
       def update_with_response(merchant_code:, reader_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}", operation_id: "UpdateReader",
+        @client.request(method: "PATCH", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Reader"]}, with_response: true)
       end
@@ -112,13 +112,13 @@ module SumUp
       # **Note**: If the target device is a Solo, it must be in version 3.3.39.0 or higher.
       # @return [Types::StatusResponse]
       def get_status(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/status", operation_id: "GetReaderStatus",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/status",
           query: {}, options: options,
           response_type: {200 => [:model, "StatusResponse"]}, with_response: false)
       end
 
       def get_status_with_response(merchant_code:, reader_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/status", operation_id: "GetReaderStatus",
+        @client.request(method: "GET", path: "/v0.1/merchants/#{path_segment(merchant_code)}/readers/#{path_segment(reader_id)}/status",
           query: {}, options: options,
           response_type: {200 => [:model, "StatusResponse"]}, with_response: true)
       end

@@ -14,13 +14,13 @@ module SumUp
       # Results are sorted by payout date in the requested `order`.
       # @return [(Array[Types::FinancialPayout] | String)]
       def list(merchant_code:, start_date:, end_date:, format: UNSET, limit: UNSET, order: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payouts", operation_id: "ListPayoutsV1",
+        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payouts",
           query: {"start_date" => start_date, "end_date" => end_date, "format" => format, "limit" => limit, "order" => order}, options: options,
           response_type: {200 => [:union, [[:array, [:model, "FinancialPayout"]], :string]]}, with_response: false)
       end
 
       def list_with_response(merchant_code:, start_date:, end_date:, format: UNSET, limit: UNSET, order: UNSET, options: nil)
-        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payouts", operation_id: "ListPayoutsV1",
+        @client.request(method: "GET", path: "/v1.0/merchants/#{path_segment(merchant_code)}/payouts",
           query: {"start_date" => start_date, "end_date" => end_date, "format" => format, "limit" => limit, "order" => order}, options: options,
           response_type: {200 => [:union, [[:array, [:model, "FinancialPayout"]], :string]]}, with_response: true)
       end

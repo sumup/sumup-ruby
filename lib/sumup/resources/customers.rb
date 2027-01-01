@@ -9,14 +9,14 @@ module SumUp
       # @return [Types::Customer]
       def create(body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/customers", operation_id: "CreateCustomer",
+        @client.request(method: "POST", path: "/v0.1/customers",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Customer"]}, with_response: false)
       end
 
       def create_with_response(body: UNSET, options: nil)
         raise ArgumentError, "request body is required" if body.equal?(UNSET)
-        @client.request(method: "POST", path: "/v0.1/customers", operation_id: "CreateCustomer",
+        @client.request(method: "POST", path: "/v0.1/customers",
           query: {}, body: body, options: options,
           response_type: {201 => [:model, "Customer"]}, with_response: true)
       end
@@ -24,13 +24,13 @@ module SumUp
       # Retrieves a saved customer using the `customer_id` you supplied when creating the customer.
       # @return [Types::Customer]
       def get(customer_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}", operation_id: "GetCustomer",
+        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Customer"]}, with_response: false)
       end
 
       def get_with_response(customer_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}", operation_id: "GetCustomer",
+        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Customer"]}, with_response: true)
       end
@@ -41,14 +41,14 @@ module SumUp
       # @return [Types::Customer]
       def update(customer_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PUT", path: "/v0.1/customers/#{path_segment(customer_id)}", operation_id: "UpdateCustomer",
+        @client.request(method: "PUT", path: "/v0.1/customers/#{path_segment(customer_id)}",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Customer"]}, with_response: false)
       end
 
       def update_with_response(customer_id:, body: UNSET, options: nil)
         body = {} if body.equal?(UNSET)
-        @client.request(method: "PUT", path: "/v0.1/customers/#{path_segment(customer_id)}", operation_id: "UpdateCustomer",
+        @client.request(method: "PUT", path: "/v0.1/customers/#{path_segment(customer_id)}",
           query: {}, body: body, options: options,
           response_type: {200 => [:model, "Customer"]}, with_response: true)
       end
@@ -56,13 +56,13 @@ module SumUp
       # Lists all payment instrument resources that are saved for an identified customer.
       # @return [Array[Types::PaymentInstrumentResponse]]
       def list_payment_instruments(customer_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments", operation_id: "ListPaymentInstruments",
+        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments",
           query: {}, options: options,
           response_type: {200 => [:array, [:model, "PaymentInstrumentResponse"]]}, with_response: false)
       end
 
       def list_payment_instruments_with_response(customer_id:, options: nil)
-        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments", operation_id: "ListPaymentInstruments",
+        @client.request(method: "GET", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments",
           query: {}, options: options,
           response_type: {200 => [:array, [:model, "PaymentInstrumentResponse"]]}, with_response: true)
       end
@@ -70,13 +70,13 @@ module SumUp
       # Deactivates an identified card payment instrument resource for a customer.
       # @return [nil]
       def deactivate_payment_instrument(customer_id:, token:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments/#{path_segment(token)}", operation_id: "DeactivatePaymentInstrument",
+        @client.request(method: "DELETE", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments/#{path_segment(token)}",
           query: {}, options: options,
           response_type: {204 => :nil}, with_response: false)
       end
 
       def deactivate_payment_instrument_with_response(customer_id:, token:, options: nil)
-        @client.request(method: "DELETE", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments/#{path_segment(token)}", operation_id: "DeactivatePaymentInstrument",
+        @client.request(method: "DELETE", path: "/v0.1/customers/#{path_segment(customer_id)}/payment-instruments/#{path_segment(token)}",
           query: {}, options: options,
           response_type: {204 => :nil}, with_response: true)
       end

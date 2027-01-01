@@ -8,13 +8,13 @@ module SumUp
       # Returns a Merchant for a valid Merchant code.
       # @return [Types::Merchant]
       def get(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}", operation_id: "GetMerchant",
+        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Merchant"]}, with_response: false)
       end
 
       def get_with_response(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}", operation_id: "GetMerchant",
+        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Merchant"]}, with_response: true)
       end
@@ -22,13 +22,13 @@ module SumUp
       # Returns the Persons related to a Merchant.
       # @return [Types::ListPersonsResponseBody]
       def list_persons(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons", operation_id: "ListPersons",
+        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons",
           query: {}, options: options,
           response_type: {200 => [:model, "ListPersonsResponseBody"]}, with_response: false)
       end
 
       def list_persons_with_response(merchant_code:, options: nil)
-        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons", operation_id: "ListPersons",
+        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons",
           query: {}, options: options,
           response_type: {200 => [:model, "ListPersonsResponseBody"]}, with_response: true)
       end
@@ -36,13 +36,13 @@ module SumUp
       # Returns a single Person related to a Merchant.
       # @return [Types::Person]
       def get_person(merchant_code:, person_id:, options: nil)
-        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons/#{path_segment(person_id)}", operation_id: "GetPerson",
+        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons/#{path_segment(person_id)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Person"]}, with_response: false)
       end
 
       def get_person_with_response(merchant_code:, person_id:, options: nil)
-        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons/#{path_segment(person_id)}", operation_id: "GetPerson",
+        @client.request(method: "GET", path: "/v1/merchants/#{path_segment(merchant_code)}/persons/#{path_segment(person_id)}",
           query: {}, options: options,
           response_type: {200 => [:model, "Person"]}, with_response: true)
       end

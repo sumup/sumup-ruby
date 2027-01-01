@@ -72,7 +72,7 @@ module SumUp
 
     # Low-level escape hatch for API operations not yet present in this release.
     # Absolute URLs are accepted only for the client's configured API origin.
-    def request(method:, path:, operation_id: nil, query: {}, body: UNSET, options: nil, response_type: nil, with_response: false)
+    def request(method:, path:, query: {}, body: UNSET, options: nil, response_type: nil, with_response: false)
       options = RequestOptions.new(**options) if options.is_a?(Hash)
       options ||= RequestOptions.new
       raise ArgumentError, "options must be RequestOptions or a Hash" unless options.is_a?(RequestOptions)
@@ -93,7 +93,7 @@ module SumUp
         write_timeout: positive(options.timeout || @timeout, "timeout"))
       raw = perform(message, retries(options.max_retries || @max_retries))
       response_headers = normalize_headers(raw.headers).freeze
-      report_deprecation(operation_id, response_headers) if @logger && operation_id
+      report_deprecation(response_headers) if @logger
       response_type = response_type.fetch(raw.status) { [:union, response_type.values.uniq] } if response_type.is_a?(Hash)
       decoded = decode_body(raw, response_headers, response_type)
       unless (200...300).cover?(raw.status)
@@ -116,16 +116,19 @@ module SumUp
 
     private
 
-    def report_deprecation(operation_id, headers)
+    def report_deprecation(headers)
       seconds = headers["deprecation"]&.[](/\A@(-?\d{1,15})\z/, 1)
       deprecated_at = Time.at(seconds.to_i).utc if seconds
       sunset_at = parse_sunset(headers["sunset"]) if headers["sunset"]
       return unless deprecated_at || sunset_at
 
       links = headers["link"].to_s.scan(/<([^<>\s]+)>\s*;\s*rel="(successor-version|deprecation)"/).to_h { |url, rel| [rel, url] }
-      details = {operation_id: operation_id, deprecated_at: deprecated_at&.iso8601, sunset_at: sunset_at&.iso8601,
-                 successor_version: links["successor-version"], documentation: links["deprecation"]}.compact
-      @logger.warn("sumup.api.deprecation #{details}")
+      message = +"SumUp API deprecation notice."
+      message << " Deprecated as of #{deprecated_at.iso8601}." if deprecated_at
+      message << " Scheduled for removal on #{sunset_at.iso8601}." if sunset_at
+      message << " Use #{links["successor-version"]} instead." if links["successor-version"]
+      message << " See #{links["deprecation"]}" if links["deprecation"]
+      @logger.warn(message)
     rescue
       # Diagnostics must not interrupt payments or mask API errors.
     end

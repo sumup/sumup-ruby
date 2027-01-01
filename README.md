@@ -84,9 +84,28 @@ its status notifications and verify the transaction through the API.
 
 ### Logging
 
-SDK logging is off by default. Pass a logger that responds to `warn` to `SumUp::Client.new`, for example `logger: Logger.new($stderr)` after `require "logger"`.
+SDK logging is off by default. To enable it, pass any logger that responds to
+`warn(message)`. In Rails, you can use your application's logger.
 
-Each response with a valid `Deprecation` or `Sunset` date produces a `sumup.api.deprecation` warning when logging is enabled. The warning includes the operation ID, available dates, and any replacement and documentation links. Use your logger to filter or limit repeated warnings.
+```ruby
+client = SumUp::Client.new(api_key: ENV.fetch("SUMUP_API_KEY"), logger: Rails.logger)
+```
+
+In plain Ruby, you can send warnings to standard error with `Logger`. If you use
+Bundler on Ruby 4.0 or later, add `gem "logger"` to your Gemfile and run
+`bundle install` before using this example.
+
+```ruby
+require "sumup"
+require "logger"
+
+client = SumUp::Client.new(api_key: ENV.fetch("SUMUP_API_KEY"), logger: Logger.new($stderr))
+```
+
+The SDK logs “SumUp API deprecation notice” for each response with a valid
+`Deprecation` or `Sunset` date. The warning includes the dates and any documentation
+and replacement links provided by the API. Use your logger to filter or limit
+repeated warnings.
 
 ### Handle errors
 
