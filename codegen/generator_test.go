@@ -269,3 +269,28 @@ func TestRubyStringLiteralsEscapeInterpolation(t *testing.T) {
 		}
 	}
 }
+
+func TestOperationDeprecationDocs(t *testing.T) {
+	t.Parallel()
+	render := func(fields string) string {
+		path := strings.Replace(widgetPath, `"operationId":`, fields+`, "operationId":`, 1)
+		return generatedFiles(t, fixture(t, "", path))["lib/sumup/resources/widgets.rb"]
+	}
+	source := render(`"deprecated":true,
+		"x-deprecation":{"description":"Upgrade now.","date":"2027-01-01","sunset":"2027-07-01",
+		"successor-version":"/v2/widgets","documentation":"https://example.com/guide"}`)
+	notice := "# @deprecated Upgrade now. Deprecation on 2027-01-01. Sunset on 2027-07-01. Use /v2/widgets instead. See https://example.com/guide"
+	if strings.Count(source, notice) != 2 {
+		t.Fatalf("expected the new notice on both methods:\n%s", source)
+	}
+	legacy := render(`"deprecated":true,"x-deprecation-notice":"Old notice"`)
+	contains(t, legacy, "@deprecated This API operation is deprecated.")
+	if strings.Contains(legacy, "Old notice") {
+		t.Fatal("unexpected legacy notice")
+	}
+	policy := render(`"x-deprecation":{"documentation":"/policy"}`)
+	contains(t, policy, "See /policy")
+	if strings.Contains(policy, "@deprecated") {
+		t.Fatal("documentation alone marked the operation deprecated")
+	}
+}

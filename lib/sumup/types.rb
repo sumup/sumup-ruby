@@ -4101,8 +4101,11 @@ module SumUp
 
     # Known values; the API may return additional values.
     module EventObjectType
+      CHECKOUT = "checkout"
       MEMBER = "member"
       READER = "reader"
+      ROLE = "role"
+      SALE = "sale"
     end
 
     # Known values; the API may return additional values.
