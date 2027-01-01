@@ -36,8 +36,6 @@ module SumUp
     alias_method :to_s, :inspect
   end
 
-  DeprecationNotice = Data.define(:operation_id, :deprecated_at, :sunset_at, :successor_version, :documentation)
-
   class Client
     DEFAULT_BASE_URL = "https://api.sumup.com"
     RETRY_STATUSES = [408, 409, 429, 500, 502, 503, 504].freeze
@@ -49,7 +47,7 @@ module SumUp
     # retries also retries writes: only opt in when the operation is safe to repeat.
     def initialize(api_key: nil, base_url: DEFAULT_BASE_URL, timeout: 60, open_timeout: 10,
       max_retries: 0, transport: NetHTTPTransport.new, headers: {}, sleeper: Kernel.method(:sleep),
-      deprecation_handler: ->(notice) { warn "SumUp API deprecation: #{notice}" })
+      logger: nil)
       @base_url = base_url.to_s.delete_suffix("/").freeze
       uri = URI.parse(@base_url)
       unless %w[http https].include?(uri.scheme) && uri.host && !uri.userinfo && !uri.query && !uri.fragment
@@ -62,9 +60,7 @@ module SumUp
       @transport = transport
       @headers = normalize_headers(headers).freeze
       @sleeper = sleeper
-      @deprecation_handler = deprecation_handler
-      @deprecations = {}
-      @deprecation_lock = Mutex.new
+      @logger = logger
       @resources = self.class::RESOURCES.to_h { |name, klass| [name, klass.new(self)] }.freeze
     rescue URI::InvalidURIError
       raise ArgumentError, "invalid base_url"
@@ -97,7 +93,7 @@ module SumUp
         write_timeout: positive(options.timeout || @timeout, "timeout"))
       raw = perform(message, retries(options.max_retries || @max_retries))
       response_headers = normalize_headers(raw.headers).freeze
-      report_deprecation(operation_id, response_headers) if @deprecation_handler && operation_id
+      report_deprecation(operation_id, response_headers) if @logger && operation_id
       response_type = response_type.fetch(raw.status) { [:union, response_type.values.uniq] } if response_type.is_a?(Hash)
       decoded = decode_body(raw, response_headers, response_type)
       unless (200...300).cover?(raw.status)
@@ -122,23 +118,20 @@ module SumUp
 
     def report_deprecation(operation_id, headers)
       seconds = headers["deprecation"]&.[](/\A@(-?\d{1,15})\z/, 1)
-      deprecated_at = Time.at(seconds.to_i).utc.freeze if seconds
+      deprecated_at = Time.at(seconds.to_i).utc if seconds
       sunset_at = parse_sunset(headers["sunset"]) if headers["sunset"]
       return unless deprecated_at || sunset_at
 
-      links = headers["link"].to_s.scan(/<([^<>\s]+)>\s*;\s*rel="(successor-version|deprecation)"/).to_h { |url, rel| [rel, url.freeze] }
-      notice = DeprecationNotice.new(operation_id, deprecated_at, sunset_at, links["successor-version"], links["deprecation"])
-      @deprecation_lock.synchronize do
-        return if @deprecations[operation_id] == notice
-        @deprecations[operation_id] = notice
-      end
-      @deprecation_handler.call(notice)
+      links = headers["link"].to_s.scan(/<([^<>\s]+)>\s*;\s*rel="(successor-version|deprecation)"/).to_h { |url, rel| [rel, url] }
+      details = {operation_id: operation_id, deprecated_at: deprecated_at&.iso8601, sunset_at: sunset_at&.iso8601,
+                 successor_version: links["successor-version"], documentation: links["deprecation"]}.compact
+      @logger.warn("sumup.api.deprecation #{details}")
     rescue
       # Diagnostics must not interrupt payments or mask API errors.
     end
 
     def parse_sunset(value)
-      Time.httpdate(value).freeze
+      Time.httpdate(value)
     rescue ArgumentError
       nil
     end

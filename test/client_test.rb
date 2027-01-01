@@ -1,32 +1,38 @@
 # frozen_string_literal: true
 
+require "logger"
 require_relative "test_helper"
 
 class ClientTest < Minitest::Test
-  def test_deprecation_notice_per_operation_until_schedule_changes
-    notices = []
+  def test_logs_each_response_when_configured
+    output = StringIO.new
     headers = {"Deprecation" => "@1798761600", "Link" => '</next>; rel="next", </v2>; rel="successor-version", </guide>; rel="deprecation"'}
     response = json_response(headers: headers)
     updated = json_response(headers: headers.merge("Sunset" => "Thu, 01 Jul 2027 00:00:00 GMT"))
-    client = build_client(response, response, updated, deprecation_handler: ->(notice) {
-      notices << notice
-      raise "logger unavailable"
-    })
+    client = build_client(response, response, updated, logger: Logger.new(output))
 
     client.checkouts.get(checkout_id: "first")
     client.checkouts.get_with_response(checkout_id: "second")
-    assert_equal [SumUp::DeprecationNotice.new("GetCheckout", Time.utc(2027), nil, "/v2", "/guide")], notices
+    assert_equal 2, output.string.lines.size
+    assert_includes output.string, "WARN"
+    assert_includes output.string, "sumup.api.deprecation"
+    assert_includes output.string, "GetCheckout"
+    assert_includes output.string, "2027-01-01T00:00:00Z"
+    assert_includes output.string, "/v2"
+    assert_includes output.string, "/guide"
+    refute_includes output.string, "first"
     client.checkouts.get(checkout_id: "third")
-    assert_equal 2, notices.size
-    assert_equal Time.utc(2027, 7), notices.last.sunset_at
+    assert_includes output.string, "2027-07-01T00:00:00Z"
   end
 
-  def test_deprecation_warning_by_default_and_opt_out
+  def test_logging_is_optional_and_cannot_interrupt_a_request
     response = json_response(headers: {"deprecation" => "invalid", "sunset" => "Thu, 01 Jul 2027 00:00:00 GMT"})
-    _, warning = capture_io { build_client(response).checkouts.get(checkout_id: "private") }
-    assert_includes warning, "GetCheckout"
-    refute_includes warning, "private"
-    assert_silent { build_client(response, deprecation_handler: nil).checkouts.get(checkout_id: "private") }
+    assert_silent { build_client(response).checkouts.get(checkout_id: "private") }
+    logger = Object.new
+    def logger.warn(message)
+      raise "logger unavailable"
+    end
+    build_client(response, logger: logger).checkouts.get(checkout_id: "private")
   end
 
   def test_checkout_creation_uses_bearer_auth_and_typed_response

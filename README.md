@@ -82,11 +82,11 @@ Online checkout amounts use major units (`19.99` EUR); reader amounts use minor
 units (`1999` cents). Starting a reader checkout does not confirm payment. Follow
 its status notifications and verify the transaction through the API.
 
-### API deprecation warnings
+### Logging
 
-When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `Kernel#warn` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+SDK logging is off by default. Pass a logger that responds to `warn` to `SumUp::Client.new`, for example `logger: Logger.new($stderr)` after `require "logger"`.
 
-Pass `deprecation_handler: nil` to `SumUp::Client.new` to disable warnings, or pass `deprecation_handler: ->(notice) { logger.warn(notice) }` to handle them yourself.
+Each response with a valid `Deprecation` or `Sunset` date produces a `sumup.api.deprecation` warning when logging is enabled. The warning includes the operation ID, available dates, and any replacement and documentation links. Use your logger to filter or limit repeated warnings.
 
 ### Handle errors
 
