@@ -7,6 +7,32 @@ import (
 	"strings"
 )
 
+func deprecationNotice(raw object) string {
+	details := asObject(raw.get("x-deprecation"))
+	var parts []string
+	description := cmp.Or(strings.TrimSpace(asString(details.get("description"))), asString(raw.get("x-deprecation-notice")))
+	if description = strings.Join(strings.Fields(description), " "); description != "" {
+		parts = append(parts, description)
+	}
+	if date := asString(details.get("date")); date != "" {
+		parts = append(parts, "Deprecation on "+date+".")
+	}
+	if sunset := asString(details.get("sunset")); sunset != "" {
+		parts = append(parts, "Sunset on "+sunset+".")
+	}
+	if successor := asString(details.get("successor-version")); successor != "" {
+		parts = append(parts, "Use "+successor+" instead.")
+	}
+	if documentation := asString(details.get("documentation")); documentation != "" {
+		parts = append(parts, "See "+documentation)
+	}
+	notice := strings.Join(parts, " ")
+	if truth(raw.get("deprecated")) {
+		return "@deprecated " + cmp.Or(notice, "This API operation is deprecated.")
+	}
+	return notice
+}
+
 func orderedParameters(op operation) []object {
 	params := slices.Clone(op.parameters)
 	slices.SortStableFunc(params, func(a, b object) int {
@@ -28,10 +54,6 @@ func (g *generator) renderResource(tag string, entries []operation, children []s
 	}
 	for _, op := range entries {
 		b.WriteString(comment(op.description, "      "))
-		if op.deprecated {
-			b.WriteString("      # @deprecated This API operation is deprecated.\n")
-		}
-		fmt.Fprintf(&b, "      # @return [%s]\n", op.responseType.rbs(false))
 		args := []string{}
 		for _, p := range orderedParameters(op) {
 			arg := parameterName(p) + ":"
@@ -48,6 +70,10 @@ func (g *generator) renderResource(tag string, entries []operation, children []s
 			name := op.name
 			if withResponse {
 				name += "_with_response"
+			}
+			b.WriteString(comment(op.deprecationDoc, "      "))
+			if !withResponse {
+				fmt.Fprintf(&b, "      # @return [%s]\n", op.responseType.rbs(false))
 			}
 			fmt.Fprintf(&b, "      def %s(%s)\n", name, strings.Join(args, ", "))
 			path := pathRE.ReplaceAllStringFunc(op.path, func(match string) string {
