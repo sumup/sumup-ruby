@@ -10,8 +10,7 @@ import (
 func deprecationNotice(raw object) string {
 	details := asObject(raw.get("x-deprecation"))
 	var parts []string
-	description := cmp.Or(strings.TrimSpace(asString(details.get("description"))), asString(raw.get("x-deprecation-notice")))
-	if description = strings.Join(strings.Fields(description), " "); description != "" {
+	if description := strings.Join(strings.Fields(asString(details.get("description"))), " "); description != "" {
 		parts = append(parts, description)
 	}
 	if date := asString(details.get("date")); date != "" {
