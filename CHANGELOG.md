@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.1](https://github.com/sumup/sumup-ruby/compare/v0.2.0...v0.2.1) (2027-01-01)
+
+
+### Features
+
+* add opt-in SDK logging for API deprecations ([#43](https://github.com/sumup/sumup-ruby/issues/43)) ([8e1b4c9](https://github.com/sumup/sumup-ruby/commit/8e1b4c9867139ff42795222246485ea8af8cd857))
+* **codegen:** generate webhook handler samples for the developer portal ([#39](https://github.com/sumup/sumup-ruby/issues/39)) ([ca6f11a](https://github.com/sumup/sumup-ruby/commit/ca6f11ae7b796811df3f0b819c7e939b2d345fa4))
+* **codegen:** include deprecation details in operation docs ([#44](https://github.com/sumup/sumup-ruby/issues/44)) ([ca58317](https://github.com/sumup/sumup-ruby/commit/ca583174945ce5950a9ab73dca1b2bf9c28020ca))
+
 ## [0.2.0](https://github.com/sumup/sumup-ruby/compare/v0.1.0...v0.2.0) (2026-12-09)
 
 
