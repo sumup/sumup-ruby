@@ -1,8 +1,36 @@
 # frozen_string_literal: true
 
+require "logger"
 require_relative "test_helper"
 
 class ClientTest < Minitest::Test
+  def test_logs_each_response_when_configured
+    output = StringIO.new
+    headers = {"Deprecation" => "@1798761600", "Link" => '</next>; rel="next", </v2>; rel="successor-version", </guide>; rel="deprecation"'}
+    response = json_response(headers: headers)
+    updated = json_response(headers: headers.merge("Sunset" => "Thu, 01 Jul 2027 00:00:00 GMT"))
+    client = build_client(response, response, updated, logger: Logger.new(output))
+
+    client.checkouts.get(checkout_id: "first")
+    client.checkouts.get_with_response(checkout_id: "second")
+    assert_equal 2, output.string.lines.size
+    assert_includes output.string, "WARN"
+    assert_includes output.string, "SumUp API deprecation notice. Deprecated as of 2027-01-01T00:00:00Z. Use /v2 instead. See /guide"
+    refute_includes output.string, "first"
+    client.checkouts.get(checkout_id: "third")
+    assert_includes output.string, "Scheduled for removal on 2027-07-01T00:00:00Z."
+  end
+
+  def test_logging_is_optional_and_cannot_interrupt_a_request
+    response = json_response(headers: {"deprecation" => "invalid", "sunset" => "Thu, 01 Jul 2027 00:00:00 GMT"})
+    assert_silent { build_client(response).checkouts.get(checkout_id: "private") }
+    logger = Object.new
+    def logger.warn(message)
+      raise "logger unavailable"
+    end
+    build_client(response, logger: logger).checkouts.get(checkout_id: "private")
+  end
+
   def test_checkout_creation_uses_bearer_auth_and_typed_response
     client = build_client(json_response({"id" => "checkout_1", "status" => "PENDING", "new_field" => false}, status: 201))
     result = client.checkouts.create(body: {amount: 10.5, currency: "EUR", merchant_code: "M123", checkout_reference: "order-1"})
